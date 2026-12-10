@@ -1,23 +1,7 @@
-# Environment files
-.env
-.env.*
-secrets.json
-.history
-
-# Django file uploads & runtime
-/media/
-staticfiles/
-
-
-# IDE/editor
-.vscode/
-*.pyc
 __pycache__/
-
-
-# local sqlite (if used)
+*.pyc
+.env
 db.sqlite3
-
-# frontend
-
-frontend_react/
+media/
+staticfiles/
+venv/

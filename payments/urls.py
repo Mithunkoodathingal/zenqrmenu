@@ -1,32 +1,26 @@
 from django.urls import path
-from .views.payment_settings import *
-from .views.otp import *
-from .views.audit import *
-from .views.history import *
-from .views.order_completion import *
-from .views.payment_orders import *
-from .views.receipt import *
-from .views.reconciliation import *
-from .views.refunds import *
-from .views.refund_cancel import RefundCancelAPIView
-from .views.webhooks import *
+
+from . import views
 
 urlpatterns = [
-    path("api/payment-settings/", PaymentSettingsAPIView.as_view()),
-    path("api/payment-settings/verify/", VerifyRazorpayAPIView.as_view()),
-    path("orders/<uuid:order_id>/verify-payment/", VerifyPaymentAPIView.as_view(), name="verify-payment"),
-    path("orders/<uuid:order_id>/generate-otp/", GenerateOTPAPIView.as_view(), name="generate-otp"),
-    path("orders/<uuid:order_id>/verify-otp/", VerifyOTPAPIView.as_view(), name="verify-otp"),
-    path("orders/<uuid:order_id>/complete/", CompleteOrderAPIView.as_view(), name="complete-order"),
-    path("webhook/razorpay/", RazorpayWebhookAPIView.as_view(), name="razorpay-webhook"),
-    path("orders/<uuid:order_id>/create-payment/", CreateRazorpayOrderAPIView.as_view(), name="create-payment"),
-    path("receipt/<uuid:order_id>/", ReceiptAPIView.as_view(), name="receipt"),
-    path("orders/<uuid:order_id>/refund/", RefundAPIView.as_view(), name="refund"),
-    path("orders/<uuid:order_id>/refund-status/", RefundStatusAPIView.as_view(), name="refund-status"),
-    path("refunds/<uuid:refund_id>/cancel/", RefundCancelAPIView.as_view(), name="refund-cancel"),
-    path("payments/history/", PaymentHistoryAPIView.as_view(), name="payment-history"),
-    path("payments/<uuid:payment_id>/", PaymentDetailAPIView.as_view(), name="payment-detail"),
-    path("orders/<uuid:order_id>/receipt/pdf/", ReceiptPDFAPIView.as_view(), name="receipt-pdf"),
-    path("orders/<uuid:order_id>/receipt/email/", EmailReceiptAPIView.as_view(), name="receipt-email"),
-    path("orders/<uuid:order_id>/receipt/whatsapp/", WhatsAppReceiptAPIView.as_view(), name="receipt-whatsapp"),
+    path("payments/api/payment-settings/", views.SettingsView.as_view()),
+    path("payments/api/payment-settings/verify/", views.verify_settings),
+    path("api/payment-settings/incentive/", views.IncentiveView.as_view()),
+    path("api/branches/payment-accounts/", views.branch_accounts),
+    path("api/branches/<int:pk>/payment-account/", views.branch_account),
+    path("api/branches/<int:pk>/payment-account/verify/", views.verify_branch_account),
+    path("payments/orders/<int:pk>/create-payment/", views.create_payment),
+    path("payments/orders/<int:pk>/verify-payment/", views.verify_payment),
+    path("payments/webhook/razorpay/", views.webhook),
+    path("payments/payments/history/", views.history),
+    path("payments/payments/<int:pk>/", views.payment_detail),
+    path("payments/orders/<int:pk>/refund/", views.create_refund),
+    path("payments/orders/<int:pk>/refund-status/", views.refund_status),
+    path("payments/receipt/<int:order_id>/", views.receipt),
+    path("payments/orders/<int:order_id>/receipt/pdf/", views.receipt_pdf),
+    path("payments/orders/<int:order_id>/receipt/email/", views.receipt_email),
+    path("payments/orders/<int:order_id>/receipt/whatsapp/", views.receipt_whatsapp),
+    path("api/payments/reconciliation/", views.reconciliation),
+    path("api/payments/reconciliation/run/", views.run_reconciliation),
+    path("api/payments/reconciliation/<int:order_id>/resolve/", views.resolve_reconciliation),
 ]
